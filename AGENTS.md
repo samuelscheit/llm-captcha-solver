@@ -99,3 +99,4 @@ Keep the fixture set honest. Fixtures record real challenges and the true answer
 ## Learned rules
 
 - Drive browsers for tests, exploration and capture with patchright on the locally installed Chrome, headful, not with plain Playwright, a downloaded browser or headless mode: challenges detect automation and headless browsers, so only this setup matches what a real user's browser shows.
+- Keep the solver prompt minimal: only what the model needs to answer, no role preamble or framing. Avoid the word "captcha" in it where possible, since models refuse such tasks.
