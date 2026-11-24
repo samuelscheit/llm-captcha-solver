@@ -236,11 +236,13 @@ function mockDecision(state: ServerState, mock: MockBehaviour, prompt: string): 
   const action = (kind: Decision["actions"][number]["kind"], extra: Partial<Decision["actions"][number]> = {}) => ({
     kind, target: null, text: null, x: null, y: null, toX: null, toY: null, ...extra,
   });
-  if (prompt.includes("(test-grid)")) {
+  // The prompt names no adapter: each local page is told apart by its own instruction (the text
+  // captcha has none: by the guide only text challenges get).
+  if (prompt.includes("Select all images with circles")) {
     const tiles = state.grid.map((s, i) => ({ s, id: `t${i + 1}` })).filter(({ s }) => (wrong ? s !== "circle" : s === "circle"));
     return { reasoning: "mock grid", actions: [...tiles.map(({ id }) => action("click", { target: id })), action("click", { target: "verify" })] };
   }
-  if (prompt.includes("(test-point)")) {
+  if (prompt.includes("Click the red circle")) {
     const canvas = promptBox(prompt, "canvas");
     const scale = canvas.w / 400;
     const p = wrong ? { x: 5, y: 5 } : state.point;
@@ -249,13 +251,13 @@ function mockDecision(state: ServerState, mock: MockBehaviour, prompt: string): 
       actions: [action("clickPoint", { x: canvas.x + p.x * scale, y: canvas.y + p.y * scale }), action("click", { target: "submit" })],
     };
   }
-  if (prompt.includes("(test-anim)")) {
+  if (prompt.includes("Click the moving circle")) {
     const m = /- m1: x=(\d+) y=(\d+) w=(\d+) h=(\d+)/.exec(prompt);
     if (!m) return { reasoning: "mock anim: no motion listed", actions: [action("wait")] };
     const [x, y, w, h] = m.slice(1).map(Number) as [number, number, number, number];
     return { reasoning: "mock anim", actions: [action("clickPoint", { x: x + w / 2, y: y + h / 2 }), action("click", { target: "submit" })] };
   }
-  if (prompt.includes("(generic-text-image)")) {
+  if (prompt.includes('into the "input" target')) {
     return { reasoning: "mock text", actions: [action("type", { target: "input", text: wrong ? "WRONG1" : state.text })] };
   }
   // A page fixture's own answer, for its challenge's instruction.

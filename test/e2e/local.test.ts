@@ -119,7 +119,7 @@ describe.each<DriverKind>(["extension", "playwright", "puppeteer"])("%s driver o
     expect(prompts[0]).toContain("- t9: x=");
     expect(prompts[0]).not.toContain("Previous rounds");
     // The second round sees the first one's actions and the error the widget showed after it.
-    expect(prompts[1]).toContain("Previous rounds:");
+    expect(prompts[1]).toContain("Previous rounds");
     expect(prompts[1]).toContain("errors afterwards: Please try again.");
     expect(result.rounds[0]!.errorsAfter).toEqual(["Please try again."]);
     // Replacement tiles fade in for 1.5 s: the model is asked only once they finished.
