@@ -28,23 +28,23 @@
     "passedBy": "without a model dingxiang [dingxiang-button] [dingxiang-slider]"
   },
   "dogwaf-auto": {
-    "passedAt": "2026-11-24T00:11:57.392Z",
+    "passedAt": "2026-12-06T09:34:52.043Z",
     "passedBy": "puppeteer driver on page fixtures dogwaf/page-auto [dogwaf-auto]"
   },
   "dogwaf-blocked": {
-    "passedAt": "2026-11-24T00:11:57.392Z",
+    "passedAt": "2026-12-06T09:34:52.043Z",
     "passedBy": "puppeteer driver on page fixtures dogwaf/page-blocked [dogwaf-blocked]"
   },
   "dogwaf-compat": {
-    "passedAt": "2026-11-24T00:11:57.392Z",
+    "passedAt": "2026-12-06T09:34:52.043Z",
     "passedBy": "puppeteer driver on page fixtures dogwaf/page-compat [dogwaf-compat]"
   },
   "dogwaf-grid": {
-    "passedAt": "2026-11-24T00:11:57.392Z",
+    "passedAt": "2026-12-06T09:34:52.043Z",
     "passedBy": "puppeteer driver on page fixtures dogwaf/page-grid [dogwaf-grid]"
   },
   "dogwaf-shifted": {
-    "passedAt": "2026-11-24T00:11:57.392Z",
+    "passedAt": "2026-12-06T09:34:52.043Z",
     "passedBy": "puppeteer driver on page fixtures dogwaf/page-shifted [dogwaf-shifted]"
   },
   "friendlycaptcha-v1": {
@@ -80,7 +80,7 @@
     "passedBy": "slides eranet's real slider (#dragHandler) and the form goes on [generic-drag-verify]"
   },
   "generic-kit-slider": {
-    "passedAt": "2026-11-20T21:38:46.323Z",
+    "passedAt": "2026-12-06T09:34:52.043Z",
     "passedBy": "puppeteer driver on page fixtures generic/slide-to-verify-kit [generic-kit-slider]"
   },
   "gname-slider": {
@@ -92,12 +92,16 @@
     "passedBy": "solves the hcaptcha demo with the live model [hcaptcha-checkbox] [hcaptcha-challenge]"
   },
   "hcaptcha-checkbox": {
-    "passedAt": "2026-11-20T21:38:46.323Z",
+    "passedAt": "2026-12-06T09:34:52.043Z",
     "passedBy": "puppeteer driver on vendor test widgets clicks the hcaptcha checkbox and gets a token [hcaptcha-checkbox]"
   },
   "human-press-hold": {
     "failedAt": "2026-11-20T21:07:35.823Z",
     "failedBy": "without a model human [human-press-hold]"
+  },
+  "juming-slider": {
+    "passedAt": "2026-12-06T09:56:53.190Z",
+    "passedBy": "slides Juming's captcha-sdk slider once, and Juming's server verifies the track [juming-slider]"
   },
   "mcaptcha": {
     "passedAt": "2026-11-20T21:07:35.823Z",
@@ -108,7 +112,7 @@
     "passedBy": "with the live model mtcaptcha [mtcaptcha]"
   },
   "recaptcha-checkbox": {
-    "passedAt": "2026-11-20T21:38:46.323Z",
+    "passedAt": "2026-12-06T09:34:52.043Z",
     "passedBy": "puppeteer driver on vendor test widgets clicks the recaptcha checkbox and gets a token [recaptcha-checkbox]"
   },
   "recaptcha-images": {
@@ -124,7 +128,7 @@
     "passedBy": "solves the real Tencent slide puzzle and gets a ticket [tencent-slider]"
   },
   "turnstile": {
-    "passedAt": "2026-11-20T21:38:46.323Z",
+    "passedAt": "2026-12-06T09:34:52.043Z",
     "passedBy": "puppeteer driver on vendor test widgets clicks the turnstile checkbox and gets a token [turnstile]"
   },
   "yandex-text": {

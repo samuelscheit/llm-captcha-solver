@@ -48,6 +48,7 @@ const LIVE: Record<string, string> = {
   mcaptcha: "mcaptcha",
   anubis: "anubis",
   gname: "gname",
+  juming: "juming",
 };
 
 export const providers = () => [...new Set(coverage(BUILTIN_ADAPTERS, {}).map((r) => r.provider))];

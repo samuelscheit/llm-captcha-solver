@@ -56,6 +56,35 @@ it("slides AliyunCaptcha 2.0 on Alibaba Cloud's password reset until it reads Ve
   }
 });
 
+it("slides Juming's captcha-sdk slider once, and Juming's server verifies the track [juming-slider]", async () => {
+  const b = await launch();
+  const page = b.context.pages()[0]!;
+  // `/captcha/verify` scores the track: `{ verified, token, risk_level }`. The page then asks for
+  // the mailed code with the token; that request is dropped, so no mail goes out.
+  const verdicts: { verified?: boolean; risk_level?: string }[] = [];
+  page.on("response", async (response) => {
+    if (!response.url().includes("/captcha/verify")) return;
+    const body = await response.json().catch(() => undefined);
+    if (body) verdicts.push(body.data ?? {});
+  });
+  await page.route("**/qt/zxts_fayxyz", (route) => route.abort());
+  try {
+    await openVendorPage(b.context, page, VENDOR_PAGES.juming);
+    await page.locator(".captcha-slider__thumb").waitFor({ timeout: 20_000 });
+    const host = await playwrightHost(page);
+    try {
+      const result = await solve(new CdpDriver(host), { adapters: BUILTIN_ADAPTERS, maxRounds: 3, timeoutMs: 60_000 });
+      expect(result.state, result.detail).toBe("solved");
+    } finally {
+      await host.dispose();
+    }
+    expect(verdicts).toHaveLength(1);
+    expect(verdicts[0]).toMatchObject({ verified: true });
+  } finally {
+    await b.close();
+  }
+});
+
 it.each([
   ["gname", ".gn-slide-rail", "gname-slider"],
   ["eranet", "#dragHandler", "generic-drag-verify"],

@@ -172,6 +172,16 @@ export const VENDOR_PAGES = {
     fill: [["#phishingReport_email", "captcha-solver-test@example.com"]],
     trigger: "button.send-code-btn",
   },
+  /**
+   * Juming's abuse form: "Send code" without a slider token opens its captcha-sdk slider in a
+   * layer popup. A pass closes the popup and mails a code to the address, a black hole (the live
+   * test drops that request).
+   */
+  juming: {
+    url: "https://www.juming.com/jubao_dyjb.htm",
+    fill: [["input[name=email]", "captcha-solver-test@example.com"]],
+    trigger: ".jb_fsyzm",
+  },
 } satisfies Record<string, VendorPage>;
 
 export type VendorName = keyof typeof VENDOR_PAGES;

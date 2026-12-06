@@ -518,13 +518,15 @@ async function solveLoop(
         slides.set(key, (slides.get(key) ?? 0) + 1);
         continue;
       } else if (rail) {
-        // Slide to end: a few pixels past the rail's end; the widget clamps the handle there.
+        // Slide to end: a few pixels past the rail's end; the widget clamps the handle there. No
+        // overshoot and settling back: widgets that move the handle by the pointer's moves, clamped
+        // at the end (Juming's captcha-sdk), would take the way back off the end.
         distance = rail.x + rail.width - (handle.x + handle.width) + between(random, 4, 8);
       } else {
         return finish("failed", `${view.adapter}: a slider adapter needs a piece and background, or a rail`);
       }
       lastClick.set(key, Date.now());
-      const steps = dragSteps(from, { x: from.x + distance, y: from.y }, random, pointer);
+      const steps = dragSteps(from, { x: from.x + distance, y: from.y }, random, pointer, { overshoot: false });
       await driver.input.mouse(steps);
       pointer = steps.at(-1)!;
       slides.set(key, (slides.get(key) ?? 0) + 1);

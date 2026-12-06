@@ -88,16 +88,31 @@ export const PAGE_FIXTURES = loadPageFixtures();
 
 /**
  * Slide-to-end widgets with the DOM of each vendor. The same script drives them all: the handle
- * follows the pointer along the rail, a release within 5 px of the end passes. `refuseFirst`
- * refuses the first release like Aliyun's slider ("error, click to refresh").
+ * follows the pointer along the rail, a release within 5 px of the end passes. `refuse`, when
+ * given, refuses the first release the vendor's way and offers a refresh, which calls `unrefuse()`.
+ * `relative` handles move by the pointer's moves, clamped at both ends (captcha-sdk), instead of
+ * following its position: a pointer that goes past the end and back pulls the handle off the end.
  */
-const SLIDES: Record<string, { dom: string; handle: string; rail: string; pass: string; refuseFirst?: boolean }> = {
+export const SLIDES: Record<string, { dom: string; handle: string; rail: string; pass: string; refuse?: string; relative?: boolean }> = {
   nc: {
     dom: `<div class="nc_wrapper"><div class="nc_scale" id="nc_1_n1t"><div class="nc_bg"></div><span class="nc_iconfont btn_slide" id="nc_1_n1z">›</span><div class="scale_text slidetounlock"><span class="nc-lang-cnt">Please slide to verify</span></div></div><div class="errloading" hidden>Oops, something went wrong. Click to refresh</div></div>`,
     handle: ".btn_slide",
     rail: ".nc_scale",
     pass: "handle.classList.replace('btn_slide', 'btn_ok')",
-    refuseFirst: true,
+    // Aliyun hides the handle behind "error, click to refresh".
+    refuse: `handle.hidden = true; const err = document.querySelector('.errloading'); err.hidden = false;
+  err.onclick = () => { err.hidden = true; handle.hidden = false; unrefuse(); };`,
+  },
+  juming: {
+    dom: `<div class="captcha-slider captcha-slider--theme-light captcha-slider--ready" role="application"><div class="captcha-slider__track"><div class="captcha-slider__track-fill"></div><span class="captcha-slider__track-text">向右滑动完成验证</span><div class="captcha-slider__thumb" role="slider" tabindex="0">›</div></div><div class="captcha-slider__status" role="status"></div></div>`,
+    handle: ".captcha-slider__thumb",
+    rail: ".captcha-slider__track",
+    relative: true,
+    // Juming's page closes its popup on success.
+    pass: "document.querySelector('.captcha-slider').classList.replace('captcha-slider--ready', 'captcha-slider--success'); setTimeout(() => document.querySelector('.captcha-slider').remove(), 300)",
+    // A refused session turns the thumb into "click to refresh" (captcha-sdk's needRefresh).
+    refuse: `const root = document.querySelector('.captcha-slider'); root.classList.replace('captcha-slider--ready', 'captcha-slider--needRefresh');
+  handle.addEventListener('click', () => { root.classList.replace('captcha-slider--needRefresh', 'captcha-slider--ready'); unrefuse(); }, { once: true });`,
   },
   gname: {
     dom: `<div class="gn-slide-verify"><div class="gn-slide-rail"><div class="gn-slide-bar">⇢</div></div></div>`,
@@ -116,6 +131,7 @@ const SLIDES: Record<string, { dom: string; handle: string; rail: string; pass: 
 const slidePage = (variant: string) => {
   const s = SLIDES[variant]!;
   return page(`Slide ${variant}`, `<style>
+[hidden]{display:none !important}
 ${s.rail}{position:relative;width:300px;height:40px;background:#e5e5e5;border-radius:4px;user-select:none}
 ${s.handle}{position:absolute;left:0;top:0;width:42px;height:40px;background:#1e6fff;color:#fff;display:flex;align-items:center;justify-content:center;cursor:grab}
 .btn_ok{position:absolute;left:258px;top:0;width:42px;height:40px;background:#1d7a46}
@@ -126,18 +142,17 @@ ${s.handle}{position:absolute;left:0;top:0;width:42px;height:40px;background:#1e
 <script>
 const rail = document.querySelector('${s.rail}'); let handle = document.querySelector('${s.handle}');
 const max = () => rail.clientWidth - handle.offsetWidth;
-let start = null, left = 0, furthest = 0, backwards = false, refuse = ${!!s.refuseFirst};
-function arm(h) { h.onmousedown = (e) => { start = e.clientX; left = 0; furthest = 0; backwards = false; }; }
-arm(handle);
-addEventListener('mousemove', (e) => { if (start === null) return; const x = e.clientX - start;
+let start = null, last = 0, left = 0, furthest = 0, backwards = false, refuse = ${!!s.refuse}, refused = false;
+const unrefuse = () => { refused = false; };
+handle.onmousedown = (e) => { if (refused) return; start = last = e.clientX; left = 0; furthest = 0; backwards = false; };
+addEventListener('mousemove', (e) => { if (start === null) return; const x = ${s.relative ? "left + e.clientX - last" : "e.clientX - start"}; last = e.clientX;
   if (x < furthest - 0.5 && x < max()) backwards = true; furthest = Math.max(furthest, x); left = Math.max(0, Math.min(max(), x)); handle.style.left = left + 'px'; });
 addEventListener('mouseup', async () => { if (start === null) return; start = null;
-  const passed = left >= max() - 5 && !refuse;
+  const passed = left >= max() - ${s.relative ? 0 : 5} && !refuse;
   await fetch('/slide/release', { method: 'POST', body: JSON.stringify({ variant: '${variant}', short: max() - left, backwards, passed }) });
   if (passed) { ${s.pass}; return; }
   handle.style.left = '0px';
-  if (refuse) { refuse = false; handle.hidden = true; const err = document.querySelector('.errloading'); err.hidden = false;
-    err.onclick = () => { err.hidden = true; handle.hidden = false; }; }
+  if (refuse) { refuse = false; refused = true; ${s.refuse ?? ""} }
 });
 </script>`);
 };

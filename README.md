@@ -45,6 +45,9 @@
 <td align="center" width="33%"><img src="docs/img/providers/generic.png" width="260" alt="Drag-verify and kit gates"><br><b>Drag-verify and kit gates</b><br><sub>slide to end</sub></td>
 <td align="center" width="33%"><img src="docs/img/providers/dogwaf.png" width="260" alt="DogWAF and forks"><br><b>DogWAF and forks</b><br><sub>shifted grid, counting</sub></td>
 </tr>
+<tr>
+<td align="center" width="33%"><img src="docs/img/providers/juming.png" width="260" alt="Juming captcha-sdk"><br><b>Juming captcha-sdk</b><br><sub>slide to end</sub></td>
+</tr>
 <tr><th colspan="3" align="left">✅ A click, a hold, or just waiting</th></tr>
 <tr>
 <td align="center" width="33%"><img src="docs/img/providers/turnstile.png" width="260" alt="Cloudflare Turnstile"><br><b>Cloudflare Turnstile</b><br><sub>checkbox</sub></td>

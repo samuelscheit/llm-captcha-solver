@@ -45,6 +45,7 @@ export const PROVIDER_NAMES: Record<string, string> = {
   anubis: "Anubis",
   dogwaf: "DogWAF",
   gname: "GNAME",
+  juming: "Juming",
   generic: "Generic",
 };
 const providerOrder = (id: string) => (id in PROVIDER_NAMES ? Object.keys(PROVIDER_NAMES).indexOf(id) : Infinity);
@@ -304,7 +305,7 @@ function tracks() {
   const pow = clickSteps({ x: 52, y: 80 }, seeded(9), start, 4);
   // Slide to end: from the handle to a few px past the rail's end (engine.ts), on dragSteps.
   const slide = seeded(11);
-  const slideEnd = dragSteps({ x: 40, y: 80 }, { x: 280 + between(slide, 4, 8), y: 80 }, slide, start);
+  const slideEnd = dragSteps({ x: 40, y: 80 }, { x: 280 + between(slide, 4, 8), y: 80 }, slide, start, { overshoot: false });
   return { checkbox: trackOf(checkbox), hold: trackOf(hold), pow: trackOf(pow), slide: trackOf(slideEnd) };
 }
 

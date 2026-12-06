@@ -78,8 +78,8 @@ export function clickSteps(at: Point, random: RandomSource, from?: Point, spread
  * drag never decreases before the overshoot: track-scoring sliders refuse a pointer that jitters
  * back.
  */
-export function dragSteps(from: Point, to: Point, random: RandomSource, hoverFrom?: Point): MouseStep[] {
-  return [...pressSteps(from, random, hoverFrom), ...heldSteps(from, to, random)];
+export function dragSteps(from: Point, to: Point, random: RandomSource, hoverFrom?: Point, options: { overshoot?: boolean } = {}): MouseStep[] {
+  return [...pressSteps(from, random, hoverFrom), ...heldSteps(from, to, random, options)];
 }
 
 /** Approach `at` and press there; the button stays down. */
@@ -93,9 +93,11 @@ export function pressSteps(at: Point, random: RandomSource, hoverFrom?: Point): 
 /**
  * With the button down at `from`, move to `to` and release there (overshoot, settle). `release:
  * false` stops at `to` with the button still down, without overshoot: the first part of a drag
- * that is corrected on the way (a piece that does not follow its handle 1:1).
+ * that is corrected on the way (a piece that does not follow its handle 1:1). `overshoot: false`
+ * ends on `to` without going past it and back: pushing a handle against the end of its rail, where
+ * coming back would pull it off the end.
  */
-export function heldSteps(from: Point, to: Point, random: RandomSource, options: { release?: boolean } = {}): MouseStep[] {
+export function heldSteps(from: Point, to: Point, random: RandomSource, options: { release?: boolean; overshoot?: boolean } = {}): MouseStep[] {
   const release = options.release ?? true;
   const steps: MouseStep[] = [];
   const dx = to.x - from.x;
@@ -104,7 +106,7 @@ export function heldSteps(from: Point, to: Point, random: RandomSource, options:
   // Along the drag (u) and across it (v).
   const u = { x: dx / length, y: dy / length };
   const v = { x: -u.y, y: u.x };
-  const overshoot = release ? Math.min(between(random, 3, 9), length / 4) : 0;
+  const overshoot = release && (options.overshoot ?? true) ? Math.min(between(random, 3, 9), length / 4) : 0;
   const peakS = length + overshoot;
   const peak = { x: from.x + u.x * peakS, y: from.y + u.y * peakS };
   const moves = Math.round(clamp(length / 8, release ? 20 : 6, 45));
@@ -124,7 +126,7 @@ export function heldSteps(from: Point, to: Point, random: RandomSource, options:
     });
   }
   if (!release) return steps;
-  const settles = Math.round(between(random, 2, 4));
+  const settles = overshoot ? Math.round(between(random, 2, 4)) : 0;
   for (let settle = 1; settle <= settles; settle++) {
     const p = settle / settles;
     steps.push({ type: "mouseMoved", x: peak.x + (to.x - peak.x) * p, y: peak.y + (to.y - peak.y) * p, buttons: 1, delayMs: between(random, 25, 60) });

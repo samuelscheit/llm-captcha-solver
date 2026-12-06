@@ -56,6 +56,20 @@ describe("gesture plans", () => {
     expect(new Set(held.map((s) => s.y.toFixed(2))).size).toBeGreaterThan(5);
   });
 
+  // Slide to end: widgets that move the handle by the pointer's moves, clamped at the end
+  // (Juming's captcha-sdk), take any way back off the end.
+  it.each([1, 2, 3, 4, 5, 6, 7, 8])("drag without overshoot never moves back and releases at its furthest point (seed %i)", (seed) => {
+    const from = { x: 100, y: 300 };
+    const to = { x: 400, y: 300 };
+    const steps = dragSteps(from, to, seeded(seed), undefined, { overshoot: false });
+    const held = steps.slice(steps.findIndex((s) => s.type === "mousePressed") + 1, -1);
+    for (let i = 1; i < held.length; i++) expect(held[i]!.x).toBeGreaterThanOrEqual(held[i - 1]!.x);
+    expect(held.at(-1)).toMatchObject(to);
+    // It rests at the end before letting go, so the widget sees the last move.
+    expect(held.at(-1)!.delayMs).toBeGreaterThanOrEqual(60);
+    expect(steps.at(-1)).toMatchObject({ type: "mouseReleased", ...to, buttons: 0 });
+  });
+
   it("drag works in any direction, including very short ones", () => {
     const steps = dragSteps({ x: 300, y: 300 }, { x: 298, y: 290 }, seeded(4));
     expect(steps.at(-1)).toMatchObject({ x: 298, y: 290 });

@@ -27,6 +27,21 @@ export const GENERIC: AdapterSpec[] = [
     ],
   },
   {
+    // Juming's captcha-sdk (tlyzoss.beiyongzhan.com/sdk/captcha), embedded or in its own popup:
+    // slide to the end, scored by the track (`/captcha/verify`). The root's modifier is its state.
+    // A refused slide that wants a new session turns the thumb into a "click to refresh" button.
+    id: "juming-slider",
+    kind: "slider",
+    root: ".captcha-slider",
+    solved: ".captcha-slider--success",
+    waiting: ".captcha-slider--loading, .captcha-slider--verifying",
+    targets: [
+      { id: "handle", selector: ".captcha-slider:not(.captcha-slider--needRefresh) .captcha-slider__thumb[role=slider]", optional: true },
+      { id: "rail", selector: ".captcha-slider__track" },
+      { id: "reload", selector: ".captcha-slider--needRefresh .captcha-slider__thumb", optional: true },
+    ],
+  },
+  {
     // The common open-source "drag verify" slider (#dragContainer / #dragHandler / #dragText),
     // e.g. Eranet's "Security Verification" before it mails a code.
     id: "generic-drag-verify",
