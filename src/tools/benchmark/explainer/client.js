@@ -141,6 +141,10 @@
           if (b) svg.append(svgEl("rect", { x: b.x + 3, y: b.y + 3, width: b.w - 6, height: b.h - 6, rx: 4, class: "ov-expected", "vector-effect": "non-scaling-stroke" }));
         }
         for (const p of r.expected.points ?? []) svg.append(svgEl("circle", { cx: p.x, cy: p.y, r: p.r, class: "ov-expected", "vector-effect": "non-scaling-stroke" }));
+        for (const d of r.expected.drags ?? []) {
+          for (const c of [d.from, d.to]) svg.append(svgEl("circle", { cx: c.x, cy: c.y, r: c.r, class: "ov-expected", "vector-effect": "non-scaling-stroke" }));
+          svg.append(svgEl("line", { x1: d.from.x, y1: d.from.y, x2: d.to.x, y2: d.to.y, class: "ov-expected", "vector-effect": "non-scaling-stroke" }));
+        }
       }
       if (state.answer && r.answer) {
         const badge = (x, y, n) => {
@@ -195,7 +199,7 @@
           : `<span class="badge bad">misses the label</span>`
         : `<span class="badge none">no answer recorded</span>`;
       const vendor = r.errorsAfter.length ? `<span class="badge bad">widget: “${esc(r.errorsAfter.join(" · "))}”</span>` : `<span class="badge good">widget: no error</span>`;
-      const expectedItems = [...(r.expected.clicks ?? []).map((c) => `click ${c}`), ...(r.expected.points ?? []).map((p) => `point ${Math.round(p.x)},${Math.round(p.y)} ±${Math.round(p.r)}`), ...(r.expected.text !== undefined ? [`type “${r.expected.text}”`] : [])];
+      const expectedItems = [...(r.expected.clicks ?? []).map((c) => `click ${c}`), ...(r.expected.points ?? []).map((p) => `point ${Math.round(p.x)},${Math.round(p.y)} ±${Math.round(p.r)}`), ...(r.expected.drags ?? []).map((d) => `drag ${Math.round(d.from.x)},${Math.round(d.from.y)} → ${Math.round(d.to.x)},${Math.round(d.to.y)} ±${Math.round(d.to.r)}`), ...(r.expected.text !== undefined ? [`type “${r.expected.text}”`] : [])];
       facts.innerHTML = `
         <h3>Instruction</h3>
         <p class="instruction">${r.instruction ? esc(r.instruction.replace(/\s*\[[^\]]*\]\s*$/, "")) : "<em>None: read the characters and type them.</em>"}</p>

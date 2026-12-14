@@ -11,7 +11,7 @@ import { imageFrame } from "../../../core/engine";
 import { holdTrack } from "../../../core/kinds/hold";
 import { between, clickSteps, dragSteps, seeded, type MouseStep, type Point } from "../../../core/mouse";
 import { findPuzzleGap, MIN_MARGIN, type Pixels } from "../../../core/puzzle";
-import { score, type Expected } from "../../../core/score";
+import { score, type Circle, type Expected } from "../../../core/score";
 import { findGridShift, MIN_SHIFT_MARGIN } from "../../../core/shift";
 import { grey, learnStamp, peelStamps } from "../../../core/stamps";
 import type { Action, ChallengeView, Decision } from "../../../core/types";
@@ -53,6 +53,8 @@ const providerName = (id: string) => PROVIDER_NAMES[id] ?? id;
 const host = (url: string) => (/^https?:/.test(url) ? new URL(url).host : url);
 const round = (n: number, digits = 2) => Math.round(n * 10 ** digits) / 10 ** digits;
 const pngOf = (buffer: Buffer) => PNG.sync.read(buffer) as Pixels;
+/** A label's circle (CSS px) in the image's pixels. */
+const toImageCircle = (c: Circle, scale: number): Circle => ({ x: c.x * scale, y: c.y * scale, r: c.r * scale });
 const groupBy = <T>(items: T[], key: (item: T) => string) => {
   const groups = new Map<string, T[]>();
   for (const item of items) (groups.get(key(item)) ?? groups.set(key(item), []).get(key(item))!).push(item);
@@ -88,7 +90,7 @@ export interface RoundData {
   /** In image px; `box` null for targets outside the screenshot. */
   targets: { id: string; box: Box | null; label?: string; selected?: boolean }[];
   /** In image px. */
-  expected: { clicks?: string[]; text?: string; points?: { x: number; y: number; r: number }[] };
+  expected: { clicks?: string[]; text?: string; points?: Circle[]; drags?: { from: Circle; to: Circle }[] };
   answer: { model: string; reasoning: string; actions: Action[] } | null;
   verdict: { pass: boolean; problems: string[] } | null;
   errorsAfter: string[];
@@ -131,7 +133,8 @@ function roundOf(f: StoredFixture, assets: Assets): RoundData {
     expected: {
       ...(expected.clicks ? { clicks: expected.clicks } : {}),
       ...(expected.text !== undefined ? { text: expected.text } : {}),
-      ...(expected.points ? { points: expected.points.map((p) => ({ x: p.x * frame.scale, y: p.y * frame.scale, r: p.r * frame.scale })) } : {}),
+      ...(expected.points ? { points: expected.points.map((p) => toImageCircle(p, frame.scale)) } : {}),
+      ...(expected.drags ? { drags: expected.drags.map((d) => ({ from: toImageCircle(d.from, frame.scale), to: toImageCircle(d.to, frame.scale) })) } : {}),
     },
     answer: observed?.decision ? { model: observed.model, reasoning: observed.decision.reasoning, actions: observed.decision.actions } : null,
     verdict: observed?.decision ? score(observed.decision, expected, frame) : null,

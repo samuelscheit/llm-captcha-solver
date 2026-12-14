@@ -65,6 +65,7 @@ To label a round, look at the frames, write `expected` and `notes` into `fixture
 | `{"clicks": ["t2", "t5", "verify"]}` | exactly these targets, any order |
 | `{"text": "XK4P9"}` | typed text, case-insensitive unless `caseSensitive` |
 | `{"points": [{"x": 120, "y": 80, "r": 30}], "clicks": ["submit"]}` | one click inside each circle (CSS px relative to the region) |
+| `{"drags": [{"from": {"x": 60, "y": 200, "r": 25}, "to": {"x": 310, "y": 140, "r": 25}}], "clicks": ["submit"]}` | one drag per entry, starting in `from` and ending in `to` ("drag the piece onto…") |
 
 Fixture kinds that need no model:
 

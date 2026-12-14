@@ -117,6 +117,24 @@ describe("score", () => {
     expect(score(d, { text: "XK4P9" }, frame).pass).toBe(true);
     expect(score(d, { text: "XK4P9", caseSensitive: true }, frame).pass).toBe(false);
   });
+  it("needs each expected drag once, start and end inside their circles, in CSS pixels", () => {
+    const drag = (x: number, y: number, toX: number, toY: number) => act("drag", { x, y, toX, toY }); // image px = 2x css
+    const piece = { from: { x: 50, y: 50, r: 10 }, to: { x: 150, y: 60, r: 10 } };
+    expect(score({ reasoning: "", actions: [drag(100, 100, 300, 120)] }, { drags: [piece] }, frame).pass).toBe(true);
+    // Right piece, wrong place: the end misses.
+    expect(score({ reasoning: "", actions: [drag(100, 100, 340, 120)] }, { drags: [piece] }, frame).problems).toEqual([
+      "drag 1: 0 drags from its start to its end, expected 1",
+      "drags matching no expected drag: 50,50->170,60",
+    ]);
+    // Right place, wrong piece: the start misses.
+    expect(score({ reasoning: "", actions: [drag(200, 200, 300, 120)] }, { drags: [piece] }, frame).pass).toBe(false);
+    // The same drag twice, and an extra drag besides the right one.
+    expect(score({ reasoning: "", actions: [drag(100, 100, 300, 120), drag(102, 98, 298, 122)] }, { drags: [piece] }, frame).problems).toEqual(["drag 1: 2 drags from its start to its end, expected 1"]);
+    expect(score({ reasoning: "", actions: [drag(100, 100, 300, 120), drag(10, 10, 20, 20)] }, { drags: [piece] }, frame).problems).toEqual(["drags matching no expected drag: 5,5->10,10"]);
+    // Clicking points or no answer is no drag; drags and a submit click are checked side by side.
+    expect(score({ reasoning: "", actions: [act("clickPoint", { x: 100, y: 100 })] }, { drags: [piece] }, frame).pass).toBe(false);
+    expect(score({ reasoning: "", actions: [drag(100, 100, 300, 120), act("click", { target: "submit" })] }, { drags: [piece], clicks: ["submit"] }, frame).pass).toBe(true);
+  });
   it("maps clickPoint image pixels back to CSS pixels and needs one hit per circle", () => {
     const hit = { reasoning: "", actions: [act("clickPoint", { x: 200, y: 100 })] }; // css 100,50
     expect(score(hit, { points: [{ x: 100, y: 50, r: 5 }] }, frame).pass).toBe(true);

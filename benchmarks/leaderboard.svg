@@ -6,7 +6,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect width="1584" height="436" rx="10" fill="#ffffff" stroke="#e3e2de"/>
 <text x="16" y="28" class="title">Captcha solving by model</text>
-<text x="16" y="47" class="sub">83 real challenges, pass rate over all runs, cost at API list price · updated 2026-11-21</text>
+<text x="16" y="47" class="sub">84 real challenges, pass rate over all runs, cost at API list price · updated 2026-11-21</text>
 <text x="16" y="74" class="head">MODEL</text>
 <text x="200" y="74" class="head">OVERALL</text>
 <text x="545" y="74" text-anchor="middle" class="head">COST / SOLVE</text>
@@ -14,7 +14,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text x="780" y="74" text-anchor="middle" class="head">dogwaf/point (2)</text>
 <text x="900" y="74" text-anchor="middle" class="head">geetest/point (13)</text>
 <text x="1020" y="74" text-anchor="middle" class="head">geetest/select (9)</text>
-<text x="1140" y="74" text-anchor="middle" class="head">hcaptcha/point (18)</text>
+<text x="1140" y="74" text-anchor="middle" class="head">hcaptcha/point (19)</text>
 <text x="1260" y="74" text-anchor="middle" class="head">mtcaptcha/text (3)</text>
 <text x="1380" y="74" text-anchor="middle" class="head">recaptcha/select (25)</text>
 <text x="1500" y="74" text-anchor="middle" class="head">yandex/text (4)</text>

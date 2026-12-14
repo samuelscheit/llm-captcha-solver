@@ -8,20 +8,24 @@ const scaleOf = (region: Rect) => (Math.max(region.width, region.height) < 300 ?
 
 /**
  * The answer of a round the vendor accepted, as the expected answer of its fixture: the targets it
- * clicked, the text it typed, circles around the points it clicked. Null when it did nothing.
+ * clicked, the text it typed, circles around the points it clicked and around each drag's start and
+ * end. Null when it did nothing.
  */
 export function acceptedExpected(record: RoundRecord): Expected | null {
   const scale = scaleOf(record.view.region);
   const clicks = record.actions.filter((a) => a.kind === "click").map((a) => a.target!);
   const text = record.actions.filter((a) => a.kind === "type").map((a) => a.text ?? "").join("");
-  const points = record.actions.filter((a) => a.kind === "clickPoint").map((a) => ({ x: Math.round(a.x! / scale), y: Math.round(a.y! / scale), r: ACCEPTED_POINT_RADIUS }));
+  const circle = (x: number, y: number) => ({ x: Math.round(x / scale), y: Math.round(y / scale), r: ACCEPTED_POINT_RADIUS });
+  const points = record.actions.filter((a) => a.kind === "clickPoint").map((a) => circle(a.x!, a.y!));
+  const drags = record.actions.filter((a) => a.kind === "drag").map((a) => ({ from: circle(a.x!, a.y!), to: circle(a.toX!, a.toY!) }));
   // Asking for another puzzle is not an answer to this one.
   const answers = clicks.filter((id) => id !== "reload" && id !== "refresh");
-  if (!answers.length && !text && !points.length) return null;
+  if (!answers.length && !text && !points.length && !drags.length) return null;
   return {
     ...(clicks.length || record.view.kind !== "text" ? { clicks } : {}),
     ...(text ? { text, caseSensitive: false } : {}),
     ...(points.length ? { points } : {}),
+    ...(drags.length ? { drags } : {}),
   };
 }
 

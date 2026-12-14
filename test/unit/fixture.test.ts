@@ -28,6 +28,17 @@ describe("labels from accepted rounds", () => {
     });
   });
 
+  it("turns each drag into a start and an end circle in CSS px", () => {
+    expect(acceptedExpected(round("point", { x: 0, y: 0, width: 200, height: 150 }, [act("drag", { x: 40, y: 60, toX: 180, toY: 90 }), act("click", { target: "submit" })]))).toEqual({
+      clicks: ["submit"],
+      drags: [{ from: { x: 20, y: 30, r: 25 }, to: { x: 90, y: 45, r: 25 } }],
+    });
+    expect(acceptedExpected(round("point", { x: 0, y: 0, width: 400, height: 400 }, [act("drag", { x: 40, y: 60, toX: 180, toY: 90 })]))).toEqual({
+      clicks: [],
+      drags: [{ from: { x: 40, y: 60, r: 25 }, to: { x: 180, y: 90, r: 25 } }],
+    });
+  });
+
   it("has nothing to say about a round that only waited or asked for another puzzle", () => {
     expect(acceptedExpected(round("select", { x: 0, y: 0, width: 400, height: 400 }, [act("wait")]))).toBeNull();
     expect(acceptedExpected(round("point", { x: 0, y: 0, width: 400, height: 400 }, [act("click", { target: "refresh" })]))).toBeNull();
