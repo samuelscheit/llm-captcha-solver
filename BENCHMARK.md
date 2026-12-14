@@ -67,7 +67,7 @@ Every challenge the solver recognizes, how it gets through it, and when that was
 | friendlycaptcha | `friendlycaptcha-v1` | checkbox click | ✅ 2026-11-20 |
 | altcha | `altcha` | checkbox click | ✅ 2026-11-20 |
 | altcha | `altcha-code` | vision model: read text | not yet |
-| mcaptcha | `mcaptcha` | checkbox click | ✅ 2026-11-20 |
+| mcaptcha | `mcaptcha` | checkbox click | ✅ 2026-12-14 |
 | anubis | `anubis` | recognized: a refusal | ✅ 2026-11-20 |
 | dogwaf | `dogwaf-shifted` | vision model + image analysis: click a cell | ✅ 2026-12-06 |
 | dogwaf | `dogwaf-grid` | vision model: click points | ✅ 2026-12-06 |

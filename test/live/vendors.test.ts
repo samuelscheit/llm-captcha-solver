@@ -51,6 +51,7 @@ describe("without a model", () => {
     ["friendlycaptcha-v1", ["friendlycaptcha-v1"]],
     ["altcha", ["altcha"]],
     ["mcaptcha", ["mcaptcha"]],
+    ["inwx", ["mcaptcha"]],
     ["anubis", ["anubis"]],
     ["dogwaf", ["dogwaf-auto"]],
     ["human", ["human-press-hold"]],

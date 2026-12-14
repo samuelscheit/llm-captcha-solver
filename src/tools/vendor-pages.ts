@@ -158,6 +158,24 @@ export const VENDOR_PAGES = {
     ),
     passed: '#widget__verification-checkbox[aria-checked="true"]',
   },
+  /**
+   * INWX's abuse forms (phishing.support reports through them): on Submit a dialog shows mCaptcha
+   * from its own server, as @mcaptcha/react-glue renders it; the widget's message fills
+   * #mcaptcha__token, which the form sends as captchaToken. The real form only opens the dialog
+   * for a domain registered at INWX, with evidence attached, and posts a report once solved, so
+   * the dialog's markup is served under INWX's domain instead.
+   */
+  inwx: {
+    url: "https://www.inwx.com/__captcha_test",
+    html: widgetPage(
+      "",
+      `<div role="dialog" aria-modal="true"><div role="group" aria-label="Verify you are human" style="width:340px;height:78px">
+<input id="mcaptcha__token" name="mcaptcha__token" value="" readonly hidden required type="text">
+<iframe title="mCaptcha" src="https://captcha.inwx.com/widget/?sitekey=bVkhW6GnH1TQwiHZtZhTzzNbPzJe3SZ6" role="presentation" name="mcaptcha-widget__iframe" id="mcaptcha-widget__iframe" scrolling="no" sandbox="allow-same-origin allow-scripts allow-popups" width="100%" height="100%" frameborder="0"></iframe>
+</div></div><script>addEventListener("message", (e) => { if (e.origin === "https://captcha.inwx.com" && e.data && e.data.token) document.getElementById("mcaptcha__token").setAttribute("value", e.data.token) })</script>`,
+    ),
+    passed: '#mcaptcha__token:not([value=""])',
+  },
   /** Anubis's own deployment: a proof-of-work interstitial in front of its docs. */
   anubis: { url: "https://anubis.techaro.lol/" },
   /** DogWAF's author's Forgejo: a real browser passes its automatic (CSS) check by itself. */
