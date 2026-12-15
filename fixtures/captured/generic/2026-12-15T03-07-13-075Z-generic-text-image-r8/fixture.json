@@ -1,0 +1,42 @@
+{
+  "source": "https://7apmky426edpzil5zyvur3tacxp7bpnty3on3zyb2fyssvr6l5k2nhad.onion/entry/login",
+  "capturedAt": "2026-12-15T03:07:13.075Z",
+  "view": {
+    "adapter": "generic-text-image",
+    "kind": "text",
+    "status": "pending",
+    "region": {
+      "x": 763.5,
+      "y": 480.8125,
+      "width": 378,
+      "height": 119.359375
+    },
+    "instruction": "",
+    "errors": [],
+    "targets": [
+      {
+        "id": "input",
+        "rect": {
+          "x": 763.5,
+          "y": 616.171875,
+          "width": 378,
+          "height": 58
+        },
+        "value": ""
+      }
+    ],
+    "visible": true,
+    "frame": "382F3AF6480BE8955FB6B5D090B6F16C"
+  },
+  "history": [],
+  "expected": null,
+  "notes": "model error: Failed after 2 attempts. Last error: AI_APICallError: All Antigravity accounts are disabled; enable one in the Providers tab",
+  "observed": {
+    "model": "claude-opus-5-5",
+    "decision": {
+      "reasoning": "",
+      "actions": []
+    },
+    "errorsAfter": []
+  }
+}
