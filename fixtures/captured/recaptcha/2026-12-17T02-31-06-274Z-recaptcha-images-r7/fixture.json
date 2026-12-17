@@ -1,0 +1,211 @@
+{
+  "source": "https://www.wholetomato.com/downloads",
+  "capturedAt": "2026-12-17T02:31:06.274Z",
+  "view": {
+    "adapter": "recaptcha-images",
+    "kind": "select",
+    "status": "pending",
+    "region": {
+      "x": 1,
+      "y": 1,
+      "width": 393,
+      "height": 574
+    },
+    "instruction": "Select all squares with motorcycles",
+    "errors": [],
+    "targets": [
+      {
+        "id": "t1",
+        "rect": {
+          "x": 7,
+          "y": 127,
+          "width": 95,
+          "height": 95
+        },
+        "selected": false
+      },
+      {
+        "id": "t2",
+        "rect": {
+          "x": 102,
+          "y": 127,
+          "width": 95,
+          "height": 95
+        },
+        "selected": false
+      },
+      {
+        "id": "t3",
+        "rect": {
+          "x": 197,
+          "y": 127,
+          "width": 95,
+          "height": 95
+        },
+        "selected": false
+      },
+      {
+        "id": "t4",
+        "rect": {
+          "x": 292,
+          "y": 127,
+          "width": 95,
+          "height": 95
+        },
+        "selected": false
+      },
+      {
+        "id": "t5",
+        "rect": {
+          "x": 7,
+          "y": 222,
+          "width": 95,
+          "height": 95
+        },
+        "selected": false
+      },
+      {
+        "id": "t6",
+        "rect": {
+          "x": 102,
+          "y": 222,
+          "width": 95,
+          "height": 95
+        },
+        "selected": false
+      },
+      {
+        "id": "t7",
+        "rect": {
+          "x": 197,
+          "y": 222,
+          "width": 95,
+          "height": 95
+        },
+        "selected": false
+      },
+      {
+        "id": "t8",
+        "rect": {
+          "x": 292,
+          "y": 222,
+          "width": 95,
+          "height": 95
+        },
+        "selected": false
+      },
+      {
+        "id": "t9",
+        "rect": {
+          "x": 7,
+          "y": 317,
+          "width": 95,
+          "height": 95
+        },
+        "selected": false
+      },
+      {
+        "id": "t10",
+        "rect": {
+          "x": 102,
+          "y": 317,
+          "width": 95,
+          "height": 95
+        },
+        "selected": false
+      },
+      {
+        "id": "t11",
+        "rect": {
+          "x": 197,
+          "y": 317,
+          "width": 95,
+          "height": 95
+        },
+        "selected": false
+      },
+      {
+        "id": "t12",
+        "rect": {
+          "x": 292,
+          "y": 317,
+          "width": 95,
+          "height": 95
+        },
+        "selected": false
+      },
+      {
+        "id": "t13",
+        "rect": {
+          "x": 7,
+          "y": 412,
+          "width": 95,
+          "height": 95
+        },
+        "selected": false
+      },
+      {
+        "id": "t14",
+        "rect": {
+          "x": 102,
+          "y": 412,
+          "width": 95,
+          "height": 95
+        },
+        "selected": false
+      },
+      {
+        "id": "t15",
+        "rect": {
+          "x": 197,
+          "y": 412,
+          "width": 95,
+          "height": 95
+        },
+        "selected": false
+      },
+      {
+        "id": "t16",
+        "rect": {
+          "x": 292,
+          "y": 412,
+          "width": 95,
+          "height": 95
+        },
+        "selected": false
+      },
+      {
+        "id": "verify",
+        "rect": {
+          "x": 286,
+          "y": 523,
+          "width": 100,
+          "height": 42
+        },
+        "label": "SKIP"
+      },
+      {
+        "id": "reload",
+        "rect": {
+          "x": 7,
+          "y": 521,
+          "width": 48,
+          "height": 48
+        }
+      }
+    ],
+    "visible": true,
+    "frame": "95366009F33F14B9C8FE6905F6615623"
+  },
+  "history": [],
+  "expected": null,
+  "notes": "model error: Failed after 2 attempts. Last error: AI_APICallError: All Claude Code accounts are disabled; enable one in the Providers tab",
+  "observed": {
+    "model": "claude-opus-5-5",
+    "decision": {
+      "reasoning": "",
+      "actions": []
+    },
+    "errorsAfter": []
+  }
+}
