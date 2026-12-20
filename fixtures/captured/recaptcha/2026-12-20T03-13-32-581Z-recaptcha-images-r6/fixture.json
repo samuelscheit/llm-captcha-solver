@@ -1,0 +1,141 @@
+{
+  "source": "https://support.google.com/code/contact/cloud_platform_report",
+  "capturedAt": "2026-12-20T03:13:32.581Z",
+  "view": {
+    "adapter": "recaptcha-images",
+    "kind": "select",
+    "status": "pending",
+    "region": {
+      "x": 655.5,
+      "y": 266.28125,
+      "width": 400,
+      "height": 582
+    },
+    "instruction": "Select all images with cars",
+    "errors": [],
+    "targets": [
+      {
+        "id": "t1",
+        "rect": {
+          "x": 660.5,
+          "y": 391.28125,
+          "width": 130,
+          "height": 130
+        },
+        "selected": false
+      },
+      {
+        "id": "t2",
+        "rect": {
+          "x": 790.5,
+          "y": 391.28125,
+          "width": 130,
+          "height": 130
+        },
+        "selected": false
+      },
+      {
+        "id": "t3",
+        "rect": {
+          "x": 920.5,
+          "y": 391.28125,
+          "width": 130,
+          "height": 130
+        },
+        "selected": false
+      },
+      {
+        "id": "t4",
+        "rect": {
+          "x": 660.5,
+          "y": 521.28125,
+          "width": 130,
+          "height": 130
+        },
+        "selected": false
+      },
+      {
+        "id": "t5",
+        "rect": {
+          "x": 790.5,
+          "y": 521.28125,
+          "width": 130,
+          "height": 130
+        },
+        "selected": false
+      },
+      {
+        "id": "t6",
+        "rect": {
+          "x": 920.5,
+          "y": 521.28125,
+          "width": 130,
+          "height": 130
+        },
+        "selected": false
+      },
+      {
+        "id": "t7",
+        "rect": {
+          "x": 660.5,
+          "y": 651.28125,
+          "width": 130,
+          "height": 130
+        },
+        "selected": false
+      },
+      {
+        "id": "t8",
+        "rect": {
+          "x": 790.5,
+          "y": 651.28125,
+          "width": 130,
+          "height": 130
+        },
+        "selected": false
+      },
+      {
+        "id": "t9",
+        "rect": {
+          "x": 920.5,
+          "y": 651.28125,
+          "width": 130,
+          "height": 130
+        },
+        "selected": false
+      },
+      {
+        "id": "verify",
+        "rect": {
+          "x": 947.5,
+          "y": 796.28125,
+          "width": 100,
+          "height": 42
+        },
+        "label": "VERIFY"
+      },
+      {
+        "id": "reload",
+        "rect": {
+          "x": 661.5,
+          "y": 794.28125,
+          "width": 48,
+          "height": 48
+        }
+      }
+    ],
+    "visible": true,
+    "frame": "3CEEBA12541EC3F1C82EDD91FE897030"
+  },
+  "history": [],
+  "expected": null,
+  "notes": "model error: Invalid JSON response",
+  "observed": {
+    "model": "claude-opus-5-5",
+    "decision": {
+      "reasoning": "",
+      "actions": []
+    },
+    "errorsAfter": []
+  }
+}
