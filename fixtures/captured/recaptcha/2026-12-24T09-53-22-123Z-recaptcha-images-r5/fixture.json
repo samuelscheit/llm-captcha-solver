@@ -1,0 +1,211 @@
+{
+  "source": "https://support.google.com/code/contact/cloud_platform_report",
+  "capturedAt": "2026-12-24T09:53:22.123Z",
+  "view": {
+    "adapter": "recaptcha-images",
+    "kind": "select",
+    "status": "pending",
+    "region": {
+      "x": 655.5,
+      "y": 266.28125,
+      "width": 400,
+      "height": 582
+    },
+    "instruction": "Select all squares with buses",
+    "errors": [],
+    "targets": [
+      {
+        "id": "t1",
+        "rect": {
+          "x": 661.5,
+          "y": 392.28125,
+          "width": 97,
+          "height": 97
+        },
+        "selected": false
+      },
+      {
+        "id": "t2",
+        "rect": {
+          "x": 758.5,
+          "y": 392.28125,
+          "width": 97,
+          "height": 97
+        },
+        "selected": false
+      },
+      {
+        "id": "t3",
+        "rect": {
+          "x": 855.5,
+          "y": 392.28125,
+          "width": 97,
+          "height": 97
+        },
+        "selected": false
+      },
+      {
+        "id": "t4",
+        "rect": {
+          "x": 952.5,
+          "y": 392.28125,
+          "width": 97,
+          "height": 97
+        },
+        "selected": false
+      },
+      {
+        "id": "t5",
+        "rect": {
+          "x": 661.5,
+          "y": 489.28125,
+          "width": 97,
+          "height": 97
+        },
+        "selected": false
+      },
+      {
+        "id": "t6",
+        "rect": {
+          "x": 758.5,
+          "y": 489.28125,
+          "width": 97,
+          "height": 97
+        },
+        "selected": false
+      },
+      {
+        "id": "t7",
+        "rect": {
+          "x": 855.5,
+          "y": 489.28125,
+          "width": 97,
+          "height": 97
+        },
+        "selected": false
+      },
+      {
+        "id": "t8",
+        "rect": {
+          "x": 952.5,
+          "y": 489.28125,
+          "width": 97,
+          "height": 97
+        },
+        "selected": false
+      },
+      {
+        "id": "t9",
+        "rect": {
+          "x": 661.5,
+          "y": 586.28125,
+          "width": 97,
+          "height": 97
+        },
+        "selected": false
+      },
+      {
+        "id": "t10",
+        "rect": {
+          "x": 758.5,
+          "y": 586.28125,
+          "width": 97,
+          "height": 97
+        },
+        "selected": false
+      },
+      {
+        "id": "t11",
+        "rect": {
+          "x": 855.5,
+          "y": 586.28125,
+          "width": 97,
+          "height": 97
+        },
+        "selected": false
+      },
+      {
+        "id": "t12",
+        "rect": {
+          "x": 952.5,
+          "y": 586.28125,
+          "width": 97,
+          "height": 97
+        },
+        "selected": false
+      },
+      {
+        "id": "t13",
+        "rect": {
+          "x": 661.5,
+          "y": 683.28125,
+          "width": 97,
+          "height": 97
+        },
+        "selected": false
+      },
+      {
+        "id": "t14",
+        "rect": {
+          "x": 758.5,
+          "y": 683.28125,
+          "width": 97,
+          "height": 97
+        },
+        "selected": false
+      },
+      {
+        "id": "t15",
+        "rect": {
+          "x": 855.5,
+          "y": 683.28125,
+          "width": 97,
+          "height": 97
+        },
+        "selected": false
+      },
+      {
+        "id": "t16",
+        "rect": {
+          "x": 952.5,
+          "y": 683.28125,
+          "width": 97,
+          "height": 97
+        },
+        "selected": false
+      },
+      {
+        "id": "verify",
+        "rect": {
+          "x": 947.5,
+          "y": 796.28125,
+          "width": 100,
+          "height": 42
+        },
+        "label": "SKIP"
+      },
+      {
+        "id": "reload",
+        "rect": {
+          "x": 661.5,
+          "y": 794.28125,
+          "width": 48,
+          "height": 48
+        }
+      }
+    ],
+    "visible": true,
+    "frame": "0A22171568052F62825A0940E1A88074"
+  },
+  "history": [],
+  "expected": null,
+  "notes": "model error: Failed after 2 attempts. Last error: AI_APICallError: All Claude Code accounts are disabled; enable one in the Providers tab",
+  "observed": {
+    "model": "claude-opus-5-5",
+    "decision": {
+      "reasoning": "",
+      "actions": []
+    },
+    "errorsAfter": []
+  }
+}
